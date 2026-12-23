@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#02030c">
 <title>VIPOONYAM — All-In-One Online Marketplace</title>
+<meta name="description" content="Vipoonyam — All-In-One Online Marketplace. Shop Value Combos, Single Listings, and Business Services.">
+<meta name="keywords" content="Vipoonyam, online marketplace India, value combos, kitchen chopper, business registration, GST filing">
+<link rel="canonical" href="https://vipoonyam-vip.github.io/Vipoonyam.Com/">
+<meta property="og:title" content="VIPOONYAM — All-In-One Online Marketplace">
+<meta property="og:description" content="Everything You Need. One Destination. Free Shipping Above ₹349.">
+<meta property="og:url" content="https://vipoonyam-vip.github.io/Vipoonyam.Com/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -472,6 +479,11 @@
   .zoom-box span, .zoom-box img {
     transition: transform 0.28s cubic-bezier(.22,1,.36,1);
   }
+  .zoom-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .card:hover .zoom-box span, .card:hover .zoom-box img {
     transform: scale(1.12);
   }
@@ -871,7 +883,7 @@
 <div id="zoomModal" class="modal">
   <div class="mbox">
     <button type="button" class="xbtn" onclick="closeModal('zoomModal')">✕</button>
-    <div id="zMedia" style="height:190px;display:grid;place-items:center;font-size:78px;background:#020617;border-radius:14px;margin-bottom:12px;"></div>
+    <div id="zMedia" style="height:190px;display:grid;place-items:center;font-size:78px;background:#020617;border-radius:14px;margin-bottom:12px;overflow:hidden;"></div>
     <h3 id="zTitle" style="font-size:17px;margin-bottom:4px;"></h3>
     <div id="zMeta" class="meta"></div>
     <p id="zDesc" style="font-size:12px;color:#cbd5e1;margin:8px 0;line-height:1.45;"></p>
@@ -908,7 +920,7 @@
   const SHIP = 49;
   const CART_KEY = "vipoonyam_15_cart_v1";
 
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUaYK_aH_9bEQU4FuDeIDRPv7PzIRvAqiPVliaWrCmfVrkxiIPHXF9GF94UfPjVWE4PA/exec";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtvJA3QOpMPchryLWcrboaGrCwJYMLn7_5Lm_ypfbIfwz9uxzu4F9FTRelTK6FJC6jfQ/exec";
 
   const services = [
     ["🌐", "Website Development"],
@@ -918,320 +930,289 @@
     ["🏢", "Udyam Registration"]
   ];
 
-  const products = [
-    { id: "1",  type: "combo",  title: "Cosmic Glow Skincare Combo",      price: 799,  mrp: 1499, emoji: "✨", badge: "COMBO", stock: 15, desc: "" },
-    { id: "2",  type: "combo",  title: "Smart Home LED Starter Pack",     price: 1299, mrp: 2499, emoji: "💡", badge: "SAVE 48%", stock: 10, desc: "" },
-    { id: "3",  type: "combo",  title: "Premium Kitchen Essentials Set",  price: 999,  mrp: 1899, emoji: "🍳", badge: "POPULAR", stock: 18, desc: "" },
-    { id: "4",  type: "combo",  title: "Fitness & Hydration Duo",         price: 649,  mrp: 1199, emoji: "🥤", badge: "NEW", stock: 20, desc: "" },
-    { id: "5",  type: "combo",  title: "Work Desk Tech Combo",           price: 1499, mrp: 2699, emoji: "⌨️", badge: "PRO", stock: 8, desc: "" },
-    { id: "6",  type: "combo",  title: "Travel Comfort Value Kit",        price: 1199, mrp: 2199, emoji: "🎒", badge: "VALUE", stock: 12, desc: "" },
-    { id: "7",  type: "single", title: "Nebula Ambient Table Lamp",       price: 549,  mrp: 999,  emoji: "🏮", badge: "HOT", stock: 14, desc: "" },
-    { id: "8",  type: "single", title: "Wireless Fast Charging Pad",      price: 499,  mrp: 899,  emoji: "⚡", badge: "FAST", stock: 16, desc: "" },
-    { id: "9",  type: "single", title: "Insulated Steel Flask 1L",        price: 399,  mrp: 699,  emoji: "🧊", badge: "ECO", stock: 22, desc: "" },
-    { id: "10", type: "single", title: "Aroma Diffuser Mini USB",         price: 299,  mrp: 649,  emoji: "🌸", badge: "TRENDING", stock: 19, desc: "" },
-    { id: "11", type: "single", title: "Ergonomic Wireless Mouse",        price: 599,  mrp: 999,  emoji: "🖱️", badge: "TECH", stock: 11, desc: "" },
-    { id: "12", type: "single", title: "Portable Mini Neck Fan",          price: 449,  mrp: 799,  emoji: "🌀", badge: "COOL", stock: 17, desc: "" },
-    { id: "13", type: "single", title: "Digital Kitchen Weighing Scale",   price: 349,  mrp: 699,  emoji: "⚖️", badge: "SMART", stock: 13, desc: "" },
-    { id: "14", type: "single", title: "Foldable Phone & Tablet Stand",   price: 249,  mrp: 499,  emoji: "📱", badge: "DEAL", stock: 25, desc: "" },
-    { id: "15", type: "single", title: "Stainless Beard & Grooming Kit",  price: 499,  mrp: 899,  emoji: "✂️", badge: "TOP", stock: 12, desc: "" }
+  let products = [
+    { id: "1",  type: "combo",  title: "Cosmic Glow Skincare Combo",     price: 799,  mrp: 1499, emoji: "✨", badge: "COMBO",    stock: 15, desc: "Complete daily skincare bundle for radiant skin." },
+    { id: "2",  type: "combo",  title: "Smart Home LED Starter Pack",    price: 1299, mrp: 2499, emoji: "💡", badge: "SAVE 48%", stock: 10, desc: "Energy-saving smart lighting pack for modern rooms." },
+    { id: "3",  type: "combo",  title: "Premium Kitchen Essentials Set", price: 999,  mrp: 1899, emoji: "🍳", badge: "POPULAR",  stock: 18, desc: "Everyday kitchen tools built for quick prep." },
+    { id: "4",  type: "combo",  title: "Fitness & Hydration Duo",        price: 649,  mrp: 1199, emoji: "🥤", badge: "NEW",      stock: 20, desc: "Workout essentials to keep you active and hydrated." },
+    { id: "5",  type: "combo",  title: "Work Desk Tech Combo",          price: 1499, mrp: 2699, emoji: "⌨️", badge: "PRO",      stock: 8,  desc: "Upgrade your desk setup for speed and comfort." },
+    { id: "6",  type: "combo",  title: "Travel Comfort Value Kit",       price: 1199, mrp: 2199, emoji: "🎒", badge: "VALUE",    stock: 12, desc: "Compact essentials for hassle-free trips." },
+    { id: "7",  type: "single", title: "Nebula Ambient Table Lamp",      price: 549,  mrp: 999,  emoji: "🏮", badge: "HOT",      stock: 14, desc: "Warm ambient glow for study and bedside tables." },
+    { id: "8",  type: "single", title: "Wireless Fast Charging Pad",     price: 499,  mrp: 899,  emoji: "⚡", badge: "FAST",     stock: 16, desc: "Sleek wireless charging pad with overcharge protection." },
+    { id: "9",  type: "single", title: "Insulated Steel Flask 1L",       price: 399,  mrp: 699,  emoji: "🧊", badge: "ECO",      stock: 22, desc: "Keeps drinks hot or cold for hours on the go." },
+    { id: "10", type: "single", title: "Aroma Diffuser Mini USB",        price: 299,  mrp: 649,  emoji: "🌸", badge: "TRENDING", stock: 19, desc: "Portable USB diffuser for calm, fresh spaces." },
+    { id: "11", type: "single", title: "Ergonomic Wireless Mouse",       price: 599,  mrp: 999,  emoji: "🖱️", badge: "BEST",     stock: 15, desc: "Smooth tracking and comfortable grip for long hours." }
   ];
 
-  let liveProducts = [...products];
-  let cart = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
-  let filterType = "all";
+  let currentFilter = "all";
+  let cart = loadCart();
 
-  function parseNum(v) {
-    return Number(String(v ?? "").replace(/[^0-9.]/g, "")) || 0;
+  function loadCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || {}; }
+    catch { return {}; }
   }
-
-  function formatDriveUrl(url) {
-    if (!url) return "";
-    const first = String(url).split(",")[0].trim();
-    const m = first.match(/\/d\/([a-zA-Z0-9_-]+)/) || first.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-    return m && m[1] ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600` : first;
+  function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
   }
-
+  function updateCartCount() {
+    const total = Object.values(cart).reduce((s, q) => s + q, 0);
+    document.getElementById("cartCount").textContent = total;
+  }
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2000);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2200);
   }
-
-  function openModal(id, fn) {
-    if (typeof fn === "function") fn();
+  function openModal(id, cb) {
+    if (typeof cb === "function") cb();
     document.getElementById(id).classList.add("open");
   }
-
   function closeModal(id) {
     document.getElementById(id).classList.remove("open");
   }
-
   function setFilter(type, btn) {
-    filterType = type;
+    currentFilter = type;
     document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
     renderProducts();
   }
 
-  function saveCart() {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  function addToCart(id) {
+    const item = products.find(p => String(p.id) === String(id));
+    if (!item) return;
+    cart[id] = (cart[id] || 0) + 1;
+    saveCart();
+    showToast(`Added "${item.title}" to cart`);
+  }
+  function changeQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    saveCart();
     renderCart();
   }
 
-  function addToCart(id) {
-    const key = String(id);
-    const p = liveProducts.find(x => String(x.id) === key);
-    if (!p || p.stock <= 0) {
-      showToast("Product out of stock");
-      return;
+  function mediaHTML(p) {
+    if (p.image) {
+      return `<img src="${p.image}" alt="${p.title}" loading="lazy">`;
     }
-    const qty = cart[key] || 0;
-    if (qty >= p.stock) {
-      showToast(`Only ${p.stock} left in stock`);
-      return;
-    }
-    cart[key] = qty + 1;
-    saveCart();
-    showToast(`${p.title} added to cart`);
+    return `<span>${p.emoji || "🛍️"}</span>`;
   }
 
-  function updateQty(id, delta) {
-    const key = String(id);
-    const p = liveProducts.find(x => String(x.id) === key);
-    const next = (cart[key] || 0) + delta;
-    if (next <= 0) delete cart[key];
-    else if (p && next > p.stock) {
-      showToast(`Only ${p.stock} left in stock`);
-      return;
-    } else cart[key] = next;
-    saveCart();
-  }
-
-  function renderServices() {
-    const box = document.getElementById("svcList");
-    if (!box) return;
-    box.innerHTML = services.map(([ico, title], i) => `
-      <div class="svc tilt" style="animation-delay:${(i * 0.25).toFixed(2)}s">
-        <div class="svc-left">
-          <div class="svc-ico" style="animation-delay:${(i * 0.2).toFixed(2)}s">${ico}</div>
-          <span class="svc-title">${title}</span>
+  function cardHTML(p, idx) {
+    return `
+      <div class="card tilt" style="animation-delay:${(idx * 0.25).toFixed(2)}s">
+        ${p.badge ? `<div class="badge">${p.badge}</div>` : ""}
+        <div class="zoom-box" onclick="openZoom('${p.id}')">${mediaHTML(p)}</div>
+        <h3>${p.title}</h3>
+        <div class="meta">${p.type === "combo" ? "Combo Pack" : "Single Item"}${p.stock ? ` • ${p.stock} in stock` : ""}</div>
+        <div class="price-wrap">
+          <span class="price">₹${p.price}</span>
+          ${p.mrp ? `<span class="mrp">₹${p.mrp}</span>` : ""}
         </div>
-        <span class="svc-arr">→</span>
+        <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="addToCart('${p.id}')">+ Add to Cart</button>
       </div>
-    `).join("");
+    `;
   }
 
   function renderProducts() {
     const q = (document.getElementById("search").value || "").trim().toLowerCase();
-    const comboGrid = document.getElementById("comboGrid");
-    const singleGrid = document.getElementById("singleGrid");
-    const comboSec = document.getElementById("comboSec");
-    const singleSec = document.getElementById("singleSec");
-
-    const filtered = liveProducts.filter(p => {
-      const okType = filterType === "all" || p.type === filterType;
-      const okSearch = !q || p.title.toLowerCase().includes(q) || (p.badge || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
-      return okType && okSearch;
+    const filtered = products.filter(p => {
+      const matchType = currentFilter === "all" || p.type === currentFilter;
+      const matchText = !q || p.title.toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
+      return matchType && matchText;
     });
 
     const combos = filtered.filter(p => p.type === "combo");
-    const singles = filtered.filter(p => p.type === "single");
+    const singles = filtered.filter(p => p.type !== "combo");
 
-    comboSec.style.display = combos.length ? "block" : "none";
-    singleSec.style.display = singles.length ? "block" : "none";
+    const comboSec = document.getElementById("comboSec");
+    const singleSec = document.getElementById("singleSec");
 
-    const cardHtml = (p, idx) => {
-      const img = formatDriveUrl(p.imageUrl);
-      const media = img
-        ? `<img src="${img}" alt="${p.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">`
-        : `<span>${p.emoji || "📦"}</span>`;
-      return `
-        <article class="card tilt" style="animation-delay:${(idx * 0.14).toFixed(2)}s">
-          ${p.badge ? `<div class="badge">${p.badge}</div>` : ""}
-          <div class="zoom-box" onclick="openZoom('${p.id}')">${media}</div>
-          <h3>${p.title}</h3>
-          <div class="meta">In stock: ${p.stock}</div>
-          <div class="price-wrap">
-            <span class="price">₹${p.price}</span>
-            ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}
-          </div>
-          <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="addToCart('${p.id}')">Add to Cart</button>
-        </article>
-      `;
-    };
+    comboSec.style.display = currentFilter === "single" ? "none" : "block";
+    singleSec.style.display = currentFilter === "combo" ? "none" : "block";
 
-    comboGrid.innerHTML = combos.map((p, i) => cardHtml(p, i)).join("");
-    singleGrid.innerHTML = singles.map((p, i) => cardHtml(p, i)).join("");
-    bindTiltAndSpotlight();
+    document.getElementById("comboGrid").innerHTML = combos.length
+      ? combos.map((p, i) => cardHTML(p, i)).join("")
+      : `<p class="meta">No combo products found.</p>`;
+
+    document.getElementById("singleGrid").innerHTML = singles.length
+      ? singles.map((p, i) => cardHTML(p, i)).join("")
+      : `<p class="meta">No single products found.</p>`;
+
+    bindTiltCards();
+  }
+
+  function openZoom(id) {
+    const p = products.find(item => String(item.id) === String(id));
+    if (!p) return;
+    document.getElementById("zMedia").innerHTML = mediaHTML(p);
+    document.getElementById("zTitle").textContent = p.title;
+    document.getElementById("zMeta").textContent = `${p.type === "combo" ? "Combo Pack" : "Single Item"} • MRP ₹${p.mrp || p.price}`;
+    document.getElementById("zDesc").textContent = p.desc || "Quality checked product from Vipoonyam.";
+    document.getElementById("zPrice").textContent = `₹${p.price}`;
+    document.getElementById("zAdd").onclick = () => { addToCart(p.id); closeModal("zoomModal"); };
+    openModal("zoomModal");
   }
 
   function renderCart() {
     const list = document.getElementById("cartList");
     const bill = document.getElementById("cartBill");
-    const countEl = document.getElementById("cartCount");
-    const keys = Object.keys(cart);
+    const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
 
-    let totalQty = 0;
-    let subtotal = 0;
-    let html = "";
-
-    keys.forEach(k => {
-      const p = liveProducts.find(x => String(x.id) === k);
-      if (!p) return;
-      const qty = cart[k];
-      totalQty += qty;
-      subtotal += p.price * qty;
-      html += `
-        <div class="crow">
-          <div>
-            <div style="font-weight:700;">${p.emoji || "📦"} ${p.title}</div>
-            <div class="meta">₹${p.price} × ${qty} = ₹${p.price * qty}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button type="button" class="qbtn" onclick="updateQty('${k}', -1)">-</button>
-            <span>${qty}</span>
-            <button type="button" class="qbtn" onclick="updateQty('${k}', 1)">+</button>
-          </div>
-        </div>
-      `;
-    });
-
-    countEl.textContent = totalQty;
-    if (!keys.length) {
-      list.innerHTML = `<p class="meta" style="padding:12px 0;">Your cart is empty.</p>`;
+    if (!entries.length) {
+      list.innerHTML = `<p class="meta">Your cart is empty.</p>`;
       bill.innerHTML = "";
       return;
     }
 
-    const shipping = subtotal >= FREE_MIN ? 0 : SHIP;
+    let subtotal = 0;
+    list.innerHTML = entries.map(([id, qty]) => {
+      const p = products.find(item => String(item.id) === String(id));
+      if (!p) return "";
+      const rowTotal = p.price * qty;
+      subtotal += rowTotal;
+      return `
+        <div class="crow">
+          <div>
+            <strong>${p.title}</strong><br>
+            <span class="meta">₹${p.price} × ${qty} = ₹${rowTotal}</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="qbtn" onclick="changeQty('${id}', -1)">-</button>
+            <span>${qty}</span>
+            <button type="button" class="qbtn" onclick="changeQty('${id}', 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const shipping = subtotal >= FREE_MIN || subtotal === 0 ? 0 : SHIP;
     const total = subtotal + shipping;
-    list.innerHTML = html;
     bill.innerHTML = `
-      <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Subtotal:</span><span>₹${subtotal}</span></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Shipping:</span><span>${shipping === 0 ? "FREE" : "₹" + shipping}</span></div>
-      <div style="display:flex;justify-content:space-between;font-weight:900;font-size:15px;color:var(--gold);border-top:1px solid var(--border);padding-top:6px;"><span>Total:</span><span>₹${total}</span></div>
+      <div>Subtotal: <strong>₹${subtotal}</strong></div>
+      <div>Shipping: <strong>${shipping === 0 ? "FREE" : "₹" + shipping}</strong> ${subtotal < FREE_MIN ? `(Free above ₹${FREE_MIN})` : ""}</div>
+      <div style="font-size:15px;margin-top:4px;color:var(--gold);">Total: <strong>₹${total}</strong></div>
     `;
   }
 
-  function openZoom(id) {
-    const p = liveProducts.find(x => String(x.id) === String(id));
-    if (!p) return;
-    const img = formatDriveUrl(p.imageUrl);
-    document.getElementById("zMedia").innerHTML = img
-      ? `<img src="${img}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">`
-      : `<span>${p.emoji || "📦"}</span>`;
-    document.getElementById("zTitle").textContent = p.title;
-    document.getElementById("zMeta").textContent = `${p.type === "combo" ? "Value Combo" : "Single Listing"} • Stock: ${p.stock}`;
-    document.getElementById("zDesc").textContent = p.desc || "";
-    document.getElementById("zPrice").textContent = `₹${p.price}`;
-    document.getElementById("zAdd").onclick = () => {
-      addToCart(p.id);
-      closeModal("zoomModal");
-    };
-    openModal("zoomModal");
-  }
-
-  async function submitOrder(e) {
+  function submitOrder(e) {
     e.preventDefault();
-    const keys = Object.keys(cart);
-    if (!keys.length) {
-      showToast("Add items to cart first");
-      return;
-    }
+    const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+    if (!entries.length) { showToast("Cart is empty"); return; }
 
     const name = document.getElementById("bName").value.trim();
     const phone = document.getElementById("bPhone").value.trim();
     const email = document.getElementById("bEmail").value.trim();
-    const address = document.getElementById("bAddr").value.trim();
+    const addr = document.getElementById("bAddr").value.trim();
 
     let subtotal = 0;
-    const items = keys.map(k => {
-      const p = liveProducts.find(x => String(x.id) === k);
-      const qty = cart[k];
+    const lines = entries.map(([id, qty]) => {
+      const p = products.find(item => String(item.id) === String(id));
+      if (!p) return "";
       subtotal += p.price * qty;
-      return `${p.title} x ${qty} (₹${p.price * qty})`;
-    });
+      return `• ${p.title} (x${qty}) - ₹${p.price * qty}`;
+    }).filter(Boolean);
 
     const shipping = subtotal >= FREE_MIN ? 0 : SHIP;
     const total = subtotal + shipping;
-    const waText = `Hello Vipoonyam! New Order:\nName: ${name}\nPhone: ${phone}\nEmail: ${email || "-"}\nAddress: ${address}\n\nItems:\n- ${items.join("\n- ")}\n\nShipping: ${shipping === 0 ? "FREE" : "₹" + shipping}\nTotal: ₹${total}`;
-    const waUrl = `https://wa.me/${WA}?text=${encodeURIComponent(waText)}`;
 
-    document.getElementById("orderMsg").textContent = "Order submitted! Click below to confirm on WhatsApp.";
-    const waLink = document.getElementById("waLink");
-    waLink.href = waUrl;
-    waLink.style.display = "inline-flex";
+    const summary = [
+      `Hello Vipoonyam, I want to place an order:`,
+      ...lines,
+      `Subtotal: ₹${subtotal}`,
+      `Shipping: ${shipping === 0 ? "FREE" : "₹" + shipping}`,
+      `Total: ₹${total}`,
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      email ? `Email: ${email}` : "",
+      `Address: ${addr}`
+    ].filter(Boolean).join("\n");
 
-    if (GOOGLE_SCRIPT_URL) {
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, phone, email, address, items, subtotal, shipping, total })
-        });
-      } catch (_) {}
-    }
-
-    cart = {};
-    saveCart();
-    document.getElementById("orderForm").reset();
+    const waBtn = document.getElementById("waLink");
+    waBtn.href = `https://wa.me/${WA}?text=${encodeURIComponent(summary)}`;
+    waBtn.style.display = "inline-flex";
+    document.getElementById("orderMsg").textContent = "Order ready! Click below to send on WhatsApp.";
   }
 
-  async function loadSheetProducts() {
+  function renderServices() {
+    document.getElementById("svcList").innerHTML = services.map(([ico, title], idx) => `
+      <a class="svc tilt" style="text-decoration:none;animation-delay:${(idx * 0.22).toFixed(2)}s"
+         href="https://wa.me/${WA}?text=${encodeURIComponent("Hello Vipoonyam, I want details about " + title + ".")}"
+         target="_blank" rel="noopener">
+        <div class="svc-left">
+          <div class="svc-ico">${ico}</div>
+          <div class="svc-title">${title}</div>
+        </div>
+        <div class="svc-arr">→</div>
+      </a>
+    `).join("");
+    bindTiltCards();
+  }
+
+  function normalizeDriveUrl(urlOrId) {
+    if (!urlOrId) return "";
+    const str = String(urlOrId).trim();
+    if (/^[a-zA-Z0-9_-]{20,}$/.test(str)) {
+      return `https://drive.google.com/thumbnail?id=${str}&sz=w800`;
+    }
+    const match = str.match(/\/d\/([a-zA-Z0-9_-]+)/) || str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w800`;
+    }
+    return str;
+  }
+
+  async function syncFromSheet() {
     if (!GOOGLE_SCRIPT_URL) return;
     try {
       const res = await fetch(GOOGLE_SCRIPT_URL);
-      const data = await res.json();
-      if (data && Array.isArray(data.products) && data.products.length) {
-        liveProducts = data.products.map((item, i) => {
-          const title = String(item.Name || item.Title || "Product").trim();
-          const typeStr = String(item.Type || item.Category || "").toLowerCase();
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) return;
+      const mapped = rows
+        .map((r, idx) => {
+          const title = r.Title || r.title || r.Name || r.name;
+          const price = Number(r.Price || r.price);
+          if (!title || !price) return null;
+          const rawImg = r.Image || r.image || r.ImageURL || r.ImageID || r.Photo || "";
           return {
-            id: String(item.id || i + 1),
-            type: typeStr.includes("combo") || title.toLowerCase().includes("combo") ? "combo" : "single",
-            title,
-            price: parseNum(item.Price),
-            mrp: parseNum(item.MRP),
-            emoji: item.emoji || "🛍️",
-            imageUrl: item.imageUrl || item.Image || "",
-            badge: item.Category || "LIVE",
-            stock: parseNum(item.stock) || 15,
-            desc: String(item.Description || "").trim()
+            id: String(r.ID || r.id || idx + 1),
+            type: String(r.Type || r.type || "single").toLowerCase().includes("combo") ? "combo" : "single",
+            title: String(title),
+            price,
+            mrp: Number(r.MRP || r.mrp) || Math.round(price * 1.6),
+            emoji: r.Emoji || r.emoji || "🛍️",
+            badge: r.Badge || r.badge || "",
+            stock: Number(r.Stock || r.stock) || 10,
+            desc: String(r.Description || r.desc || ""),
+            image: normalizeDriveUrl(rawImg)
           };
-        });
+        })
+        .filter(Boolean);
+      if (mapped.length) {
+        products = mapped;
         renderProducts();
       }
     } catch (_) {}
   }
 
-  function updateClock() {
-    const el = document.getElementById("istClock");
-    if (!el) return;
-    el.textContent = new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    }).format(new Date());
-  }
-
-  function bindTiltAndSpotlight() {
+  function bindTiltCards() {
     document.querySelectorAll(".tilt").forEach(el => {
-      if (el.dataset.bound) return;
-      el.dataset.bound = "1";
+      if (el._tiltBound) return;
+      el._tiltBound = true;
       el.addEventListener("mousemove", e => {
-        const r = el.getBoundingClientRect();
-        const px = ((e.clientX - r.left) / r.width) * 100;
-        const py = ((e.clientY - r.top) / r.height) * 100;
-        el.style.setProperty("--mx", `${px.toFixed(1)}%`);
-        el.style.setProperty("--my", `${py.toFixed(1)}%`);
-        const rx = (-((e.clientY - r.top) / r.height - 0.5) * 12).toFixed(2);
-        const ry = (((e.clientX - r.left) / r.width - 0.5) * 12).toFixed(2);
-        el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px) scale(1.02)`;
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        el.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+        el.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+        const rx = ((y / rect.height) - 0.5) * -10;
+        const ry = ((x / rect.width) - 0.5) * 10;
+        el.style.transform = `perspective(900px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
       });
       el.addEventListener("mouseleave", () => {
         el.style.transform = "";
@@ -1239,61 +1220,67 @@
     });
   }
 
-  function initHypersonicFx() {
+  function startClock() {
+    const el = document.getElementById("istClock");
+    const tick = () => {
+      el.textContent = new Date().toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour12: true,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function startFX() {
     const aurora = document.getElementById("cursor-aurora");
     window.addEventListener("pointermove", e => {
-      if (aurora) {
-        aurora.style.left = `${e.clientX}px`;
-        aurora.style.top = `${e.clientY}px`;
-        aurora.style.opacity = "1";
-      }
+      aurora.style.opacity = "1";
+      aurora.style.left = `${e.clientX}px`;
+      aurora.style.top = `${e.clientY}px`;
     }, { passive: true });
-    window.addEventListener("pointerleave", () => {
-      if (aurora) aurora.style.opacity = "0";
-    });
 
     const canvas = document.getElementById("fx-canvas");
-    if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, stars = [];
-    const colors = ["rgba(34,211,238,0.75)", "rgba(168,85,247,0.75)", "rgba(251,191,36,0.75)", "rgba(236,72,153,0.7)"];
-
+    let w, h, stars;
     const resize = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      stars = Array.from({ length: 70 }, () => ({
+      stars = Array.from({ length: Math.min(75, Math.floor((w * h) / 22000)) }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2 + 0.6,
-        sp: Math.random() * 1.4 + 0.4,
-        c: colors[Math.floor(Math.random() * colors.length)]
+        r: Math.random() * 1.6 + 0.4,
+        vy: Math.random() * 0.35 + 0.1,
+        a: Math.random() * 0.6 + 0.2
       }));
     };
-    window.addEventListener("resize", resize);
     resize();
+    window.addEventListener("resize", resize);
 
-    function tick() {
+    function draw() {
       ctx.clearRect(0, 0, w, h);
-      stars.forEach(s => {
-        s.y += s.sp;
-        if (s.y > h) { s.y = 0; s.x = Math.random() * w; }
-        ctx.fillStyle = s.c;
+      for (const s of stars) {
+        s.y -= s.vy;
+        if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(34, 211, 238, ${s.a})`;
         ctx.fill();
-      });
-      requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(draw);
     }
-    tick();
+    draw();
   }
 
-  renderServices();
+  updateCartCount();
   renderProducts();
-  renderCart();
-  updateClock();
-  setInterval(updateClock, 1000);
-  initHypersonicFx();
-  loadSheetProducts();
+  renderServices();
+  startClock();
+  startFX();
+  syncFromSheet();
 </script>
 </body>
 </html>
